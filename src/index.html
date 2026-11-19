@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial para crear un currículum</title>
+</head>
+<body>
+  <header>
+    <h1>Crear mi currículum</h1>
+    <p>Completa cada apartado. Usa los botones para avanzar o volver.</p>
+  </header>
+
+  <main>
+    <p id="numeroVista" aria-live="polite"></p>
+
+    <aside id="tutorial" aria-labelledby="tituloTutorial" hidden>
+      <h2 id="tituloTutorial">Consejo</h2>
+      <p id="textoTutorial"></p>
+      <p id="ejemploTutorial"></p>
+      <button type="button" onclick="cerrarTutorial()">Entendido</button>
+    </aside>
+
+    <form>
+      <section id="vista0" aria-labelledby="tituloVista0">
+        <h2 id="tituloVista0">Datos personales</h2>
+        <p>Escribe tus datos de contacto.</p>
+        <p><label for="nombre">Nombre completo:</label><br><input type="text" id="nombre" name="nombre"></p>
+        <p><label for="email">Email:</label><br><input type="email" id="email" name="email"></p>
+        <p><label for="telefono">Teléfono:</label><br><input type="tel" id="telefono" name="telefono"></p>
+        <p><label for="ciudad">Ciudad:</label><br><input type="text" id="ciudad" name="ciudad"></p>
+      </section>  
+
+      <section id="vista1" aria-labelledby="tituloVista1" hidden>
+        <h2 id="tituloVista1">Perfil profesional</h2>
+        <p>Resume quién eres, qué sabes hacer y qué trabajo buscas.</p>
+        <p><label for="perfil">Tu perfil:</label><br><textarea id="perfil" name="perfil" rows="5" cols="40"></textarea></p>
+      </section>
+
+      <section id="vista2" aria-labelledby="tituloVista2" hidden>
+        <h2 id="tituloVista2">Formación</h2>
+        <p>Escribe tus estudios, el centro educativo y las fechas.</p>
+        <p><label for="formacion">Tus estudios:</label><br><textarea id="formacion" name="formacion" rows="5" cols="40"></textarea></p>
+      </section>
+
+      <section id="vista3" aria-labelledby="tituloVista3" hidden>
+        <h2 id="tituloVista3">Experiencias y proyectos</h2>
+        <p>Aquí tienes que poner tus experiencias laborales, prácticas o proyectos. Explica qué hiciste y qué herramientas utilizaste.</p>
+        <p><label for="experiencias">Tus experiencias y proyectos:</label><br><textarea id="experiencias" name="experiencias" rows="5" cols="40"></textarea></p>
+      </section>
+
+      <section id="vista4" aria-labelledby="tituloVista4" hidden>
+        <h2 id="tituloVista4">Competencias</h2>
+        <p>Añade conocimientos técnicos y herramientas que sabes utilizar.</p>
+        <p><label for="competencias">Tus competencias:</label><br><textarea id="competencias" name="competencias" rows="5" cols="40"></textarea></p>
+      </section>
+
+      <section id="vista5" aria-labelledby="tituloVista5" hidden>
+        <h2 id="tituloVista5">Aptitudes</h2>
+        <p>Escribe cualidades personales que te describan y que sean útiles para el trabajo.</p>
+        <p><label for="aptitudes">Tus aptitudes:</label><br><textarea id="aptitudes" name="aptitudes" rows="5" cols="40"></textarea></p>
+      </section>
+
+      <section id="vista6" aria-labelledby="tituloVista6" hidden>
+        <h2 id="tituloVista6">Idiomas</h2>
+        <p>Indica los idiomas que conoces y tu nivel.</p>
+        <p><label for="idiomas">Tus idiomas:</label><br><textarea id="idiomas" name="idiomas" rows="5" cols="40"></textarea></p>
+      </section>
+
+      <nav aria-label="Navegación entre apartados">
+        <button type="button" id="anterior" onclick="anteriorVista()">Anterior</button>
+        <button type="button" id="siguiente" onclick="siguienteVista()">Siguiente</button>
+      </nav>
+    </form>
+  </main>
+
+  <footer>
+    <p>Tutorial para crear un currículum.</p>
+  </footer>
+
+  <script>
+    var vistaActual = 0;
+    var totalVistas = 7;
+
+    function mostrarVista(numero) {
+      var i;
+
+      for (i = 0; i < totalVistas; i++) {
+        document.getElementById("vista" + i).hidden = true;
+      }
+
+      document.getElementById("vista" + numero).hidden = false;
+      vistaActual = numero;
+      document.getElementById("numeroVista").textContent =
+        "Apartado " + (numero + 1) + " de " + totalVistas;
+      document.getElementById("anterior").disabled = (numero === 0);
+
+      if (numero === totalVistas - 1) {
+        document.getElementById("siguiente").textContent = "Terminar";
+      } else {
+        document.getElementById("siguiente").textContent = "Siguiente";
+      }
+
+      comprobarPrimeraVisita(numero);
+    }
+
+    function comprobarPrimeraVisita(numero) {
+      var clave = "curriculumVistaVisitada" + numero;
+      var tutorial = document.getElementById("tutorial");
+      var titulos = [
+        "Datos personales",
+        "Perfil profesional",
+        "Formación",
+        "Experiencias y proyectos",
+        "Competencias",
+        "Aptitudes",
+        "Idiomas"
+      ];
+      var consejos = [
+        "Completa tus datos de contacto para que puedan comunicarse contigo.",
+        "Resume quién eres, qué sabes hacer y qué tipo de trabajo buscas.",
+        "Añade tus estudios, cursos y centros educativos.",
+        "Cuenta tus trabajos, prácticas o proyectos y las tareas que realizaste.",
+        "Indica conocimientos concretos, como programas, lenguajes o herramientas.",
+        "Elige cualidades personales que te describan de verdad.",
+        "Escribe los idiomas que conoces y tu nivel en cada uno."
+      ];
+      var ejemplos = [
+        "Ejemplo: nombre completo, email, teléfono y ciudad.",
+        "Ejemplo: Estudiante de Desarrollo Web interesado en crear páginas accesibles.",
+        "Ejemplo: CFGS de Desarrollo de Aplicaciones Web, Centro Altair, 2024–2026.",
+        "Ejemplo: Proyecto de una página web; usé HTML y CSS.",
+        "Ejemplo: HTML, CSS, JavaScript y Git.",
+        "Ejemplo: responsabilidad, organización y trabajo en equipo.",
+        "Ejemplo: Español — nativo; Inglés — B2."
+      ];
+
+      document.getElementById("tituloTutorial").textContent =
+        "Consejo: " + titulos[numero];
+
+      if (localStorage.getItem(clave) === null) {
+        document.getElementById("textoTutorial").textContent = consejos[numero];
+        document.getElementById("ejemploTutorial").textContent = ejemplos[numero];
+        tutorial.hidden = false;
+        localStorage.setItem(clave, "visitada");
+      } else {
+        tutorial.hidden = true;
+      }
+    }
+
+    function cerrarTutorial() {
+      document.getElementById("tutorial").hidden = true;
+    }
+
+    function siguienteVista() {
+      if (vistaActual < totalVistas - 1) {
+        mostrarVista(vistaActual + 1);
+      } else {
+        alert("Has llegado al final. Revisa tu currículum.");
+      }
+    }
+
+    function anteriorVista() {
+      if (vistaActual > 0) {
+        mostrarVista(vistaActual - 1);
+      }
+    }
+
+    mostrarVista(0);
+  </script>
+</body>
+</html>
