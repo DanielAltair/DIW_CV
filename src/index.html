@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutorial para crear un currículum</title>
+  <link rel="stylesheet" href="../style/style.css">
 </head>
 <body>
   <header>
@@ -25,53 +26,56 @@
       <section id="vista0" aria-labelledby="tituloVista0">
         <h2 id="tituloVista0">Datos personales</h2>
         <p>Escribe tus datos de contacto.</p>
-        <p><label for="nombre">Nombre completo:</label><br><input type="text" id="nombre" name="nombre"></p>
-        <p><label for="email">Email:</label><br><input type="email" id="email" name="email"></p>
-        <p><label for="telefono">Teléfono:</label><br><input type="tel" id="telefono" name="telefono"></p>
-        <p><label for="ciudad">Ciudad:</label><br><input type="text" id="ciudad" name="ciudad"></p>
+        <button type="button" onclick="abrirPopUp('pop-ups/datos-personales.html')">
+        Añadir datos personales
+        </button>
       </section>  
 
-      <section id="vista1" aria-labelledby="tituloVista1" hidden>
+      <section id="vista1" aria-labelledby="tituloVista1">
         <h2 id="tituloVista1">Perfil profesional</h2>
         <p>Resume quién eres, qué sabes hacer y qué trabajo buscas.</p>
         <p><label for="perfil">Tu perfil:</label><br><textarea id="perfil" name="perfil" rows="5" cols="40"></textarea></p>
       </section>
 
-      <section id="vista2" aria-labelledby="tituloVista2" hidden>
+      <section id="vista2" aria-labelledby="tituloVista2">
         <h2 id="tituloVista2">Formación</h2>
         <p>Escribe tus estudios, el centro educativo y las fechas.</p>
         <p><label for="formacion">Tus estudios:</label><br><textarea id="formacion" name="formacion" rows="5" cols="40"></textarea></p>
       </section>
 
-      <section id="vista3" aria-labelledby="tituloVista3" hidden>
+      <section id="vista3" aria-labelledby="tituloVista3">
         <h2 id="tituloVista3">Experiencias y proyectos</h2>
         <p>Aquí tienes que poner tus experiencias laborales, prácticas o proyectos. Explica qué hiciste y qué herramientas utilizaste.</p>
         <p><label for="experiencias">Tus experiencias y proyectos:</label><br><textarea id="experiencias" name="experiencias" rows="5" cols="40"></textarea></p>
       </section>
 
-      <section id="vista4" aria-labelledby="tituloVista4" hidden>
+      <section id="vista4" aria-labelledby="tituloVista4">
         <h2 id="tituloVista4">Competencias</h2>
         <p>Añade conocimientos técnicos y herramientas que sabes utilizar.</p>
         <p><label for="competencias">Tus competencias:</label><br><textarea id="competencias" name="competencias" rows="5" cols="40"></textarea></p>
       </section>
 
-      <section id="vista5" aria-labelledby="tituloVista5" hidden>
+      <section id="vista5" aria-labelledby="tituloVista5">
         <h2 id="tituloVista5">Aptitudes</h2>
         <p>Escribe cualidades personales que te describan y que sean útiles para el trabajo.</p>
         <p><label for="aptitudes">Tus aptitudes:</label><br><textarea id="aptitudes" name="aptitudes" rows="5" cols="40"></textarea></p>
       </section>
 
-      <section id="vista6" aria-labelledby="tituloVista6" hidden>
+      <section id="vista6" aria-labelledby="tituloVista6">
         <h2 id="tituloVista6">Idiomas</h2>
         <p>Indica los idiomas que conoces y tu nivel.</p>
         <p><label for="idiomas">Tus idiomas:</label><br><textarea id="idiomas" name="idiomas" rows="5" cols="40"></textarea></p>
       </section>
 
-      <nav aria-label="Navegación entre apartados">
-        <button type="button" id="anterior" onclick="anteriorVista()">Anterior</button>
-        <button type="button" id="siguiente" onclick="siguienteVista()">Siguiente</button>
-      </nav>
     </form>
+
+  <div id="fondoOscuro" hidden></div>
+
+  <div id="popUp" hidden>
+    <iframe id="contenidoPopUp" title="Datos personales"></iframe>
+    <button type="button" onclick="cerrarPopUp()">Cerrar</button>
+  </div>
+
   </main>
 
   <footer>
@@ -166,7 +170,17 @@
       }
     }
 
-    mostrarVista(0);
+    function abrirPopUp() {
+      document.getElementById("contenidoPopUp").src = "pop-ups/datosPersonales.html";
+      document.getElementById("fondoOscuro").hidden = false;
+      document.getElementById("popUp").hidden = false;
+    }
+
+    function cerrarPopUp() {
+      document.getElementById("fondoOscuro").hidden = true;
+      document.getElementById("popUp").hidden = true;
+    }
+
   </script>
 </body>
 </html>
